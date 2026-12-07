@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARADISE – რეგისტრაცია</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d75;--red:#e6123d;--rose:#ff6fa3;--bg:#07040a;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:'Noto Sans Georgian',system-ui,sans-serif}
+.bg{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(60% 50% at 20% 10%,rgba(255,45,117,.28),transparent 60%),
+ radial-gradient(50% 50% at 85% 85%,rgba(230,18,61,.25),transparent 60%),
+ radial-gradient(40% 40% at 50% 50%,rgba(120,20,80,.25),transparent 70%),#07040a}
+/* საკუთარი ფონი:  .bg{background-image:url('bg.jpg');background-size:cover} */
+.grid{position:fixed;inset:0;z-index:1;opacity:.18;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%)}
+.particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+.particles i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--pink);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh);opacity:0}}
+.grad{background:linear-gradient(90deg,var(--pink),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,45,117,.55))}
+.app{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3vh 4vw}
+.brand{position:absolute;top:3vh;left:4vw;font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.35em;font-size:1.05rem}
+footer{position:absolute;bottom:2vh;font-size:.72rem;letter-spacing:.2em;color:rgba(255,255,255,.4);text-transform:uppercase;text-align:center}
+footer b{font-family:'Orbitron',sans-serif;font-weight:800}
+
+.panel{position:relative;width:min(440px,92vw);max-height:88vh;overflow:auto;padding:38px 36px 30px;border-radius:28px;text-align:center;
+ background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:1px solid var(--line);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ box-shadow:0 40px 100px -30px rgba(255,45,117,.55),inset 0 0 50px rgba(255,45,117,.06);animation:pop .7s cubic-bezier(.2,.8,.2,1)}
+.panel::-webkit-scrollbar{width:0}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.panel.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.badge{width:78px;height:78px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,45,117,.32),rgba(255,45,117,.04) 70%);border:1px solid rgba(255,45,117,.45);box-shadow:0 0 36px rgba(255,45,117,.45)}
+.badge svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:1.9rem;font-weight:800}
+h1 .line{display:block;width:70px;height:3px;margin:12px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--red));box-shadow:0 0 16px var(--pink)}
+.sub{margin:14px 0 24px;font-weight:300;color:rgba(255,255,255,.65);font-size:.92rem}
+.sub b{font-weight:600}
+
+.field{position:relative;margin-bottom:14px;text-align:left}
+.field label{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:600;margin:0 0 6px 4px}
+.box{position:relative;display:flex;align-items:center;height:52px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.25s}
+.box:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,45,117,.18),0 0 24px rgba(255,45,117,.3);background:rgba(255,255,255,.08)}
+.box.bad{border-color:#ff4d6d;box-shadow:0 0 0 3px rgba(255,77,109,.2)}
+.box .ic{width:46px;display:grid;place-items:center;flex:none}
+.box .ic svg{width:18px;height:18px;stroke:rgba(255,255,255,.6);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.box:focus-within .ic svg{stroke:var(--rose)}
+.box input{flex:1;min-width:0;height:100%;background:none;border:none;outline:none;color:#fff;font:inherit;font-size:.95rem;padding-right:12px}
+.box input::placeholder{color:rgba(255,255,255,.3)}
+.box .eye{width:46px;height:100%;background:none;border:none;cursor:pointer;display:grid;place-items:center}
+.box .eye svg{width:18px;height:18px;stroke:rgba(255,255,255,.55);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.box .eye:hover svg{stroke:#fff}
+
+.strength{display:flex;gap:5px;margin:8px 4px 0}
+.strength i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1);transition:.3s}
+.strength.s1 i:nth-child(-n+1){background:#ff4d6d}
+.strength.s2 i:nth-child(-n+2){background:#ff8a4d}
+.strength.s3 i:nth-child(-n+3){background:#ffd24d}
+.strength.s4 i{background:#4dff9a}
+
+.seg{display:flex;gap:10px}
+.seg button{flex:1;height:48px;border-radius:14px;cursor:pointer;font:inherit;font-weight:600;color:rgba(255,255,255,.7);background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.25s}
+.seg button:hover{border-color:var(--pink)}
+.seg button.on{color:#fff;border-color:var(--pink);background:linear-gradient(160deg,rgba(255,45,117,.35),rgba(230,18,61,.15));box-shadow:0 0 22px rgba(255,45,117,.35)}
+
+.err{min-height:20px;margin:4px 0 10px;font-size:.82rem;color:#ff7a95;opacity:0;transition:.25s}
+.err.show{opacity:1}
+.btn{font-family:inherit;color:#fff;cursor:pointer;border:none;border-radius:14px;height:54px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.9rem;
+ background:linear-gradient(90deg,var(--pink),var(--red));box-shadow:0 10px 40px -8px rgba(255,45,117,.8);transition:.25s}
+.btn.full{width:100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 50px -6px rgba(255,45,117,1)}
+.btn:disabled{filter:grayscale(.8);opacity:.5;cursor:not-allowed;transform:none}
+.meta{margin-top:18px;font-size:.78rem;color:rgba(255,255,255,.45)}
+.meta b{color:var(--rose)}
+@media(max-height:760px){.panel{padding:24px 28px}.badge{display:none}.sub{margin:10px 0 16px}}
+
+</style></head>
+<body>
+<div class="bg"></div><div class="grid"></div><div class="particles" id="particles"></div>
+<div class="app"><div class="brand grad">PARADISE</div>
+<main class="panel" id="panel">
+  <div class="badge" data-icon="user"></div>
+  <h1>რეგისტრაცია<span class="line"></span></h1>
+  <p class="sub">შექმენი ახალი ანგარიში <b class="grad">PARADISE</b>-ზე</p>
+
+  <div class="field"><label>მომხმარებლის სახელი</label>
+    <div class="box" id="b-user"><span class="ic" data-icon="user"></span><input id="user" type="text" placeholder="Name_Surname" autocomplete="off" maxlength="24"></div></div>
+
+  <div class="field"><label>ელ. ფოსტა</label>
+    <div class="box" id="b-mail"><span class="ic" data-icon="mail"></span><input id="mail" type="email" placeholder="example@gmail.com" autocomplete="off" maxlength="60"></div></div>
+
+  <div class="field"><label>პაროლი</label>
+    <div class="box" id="b-pass"><span class="ic" data-icon="lock"></span><input id="pass" type="password" placeholder="მინიმუმ 6 სიმბოლო" autocomplete="off" maxlength="32"><button class="eye" id="eye" type="button" data-icon="eye"></button></div>
+    <div class="strength" id="str"><i></i><i></i><i></i><i></i></div></div>
+
+  <div class="field"><label>გაიმეორე პაროლი</label>
+    <div class="box" id="b-pass2"><span class="ic" data-icon="lock"></span><input id="pass2" type="password" placeholder="გაიმეორე პაროლი" autocomplete="off" maxlength="32"></div></div>
+
+  <div class="err" id="err"></div>
+  <button class="btn full" id="submit">რეგისტრაცია</button>
+  <div class="meta">რეგისტრაციით ეთანხმები სერვერის წესებს</div>
+</main>
+<footer>All rights reserved — <b class="grad">PARADISE</b> 2026</footer></div>
+<script>
+/* PARADISE – CEF bridge (samp-cef / RAGE:MP / alt:V) */
+(function(){
+  const G=(window.cef||window.mp||window.alt)?window:(window.parent!==window?window.parent:window);
+  const handlers = {};
+  window.PARADISE = {
+    /* ვები -> თამაში */
+    emit(name, ...args){
+      try{
+        if(G.cef && G.cef.emit)       G.cef.emit(name, ...args);        // samp-cef
+        else if(G.mp && G.mp.trigger) G.mp.trigger(name, ...args);      // RAGE:MP
+        else if(G.alt && G.alt.emit)  G.alt.emit(name, ...args);        // alt:V
+        else console.log('[PARADISE emit]', name, ...args);
+      }catch(e){console.error(e)}
+    },
+    /* თამაში -> ვები */
+    on(name, cb){
+      handlers[name] = cb;
+      try{
+        if(G.cef && G.cef.on) G.cef.on(name, cb);
+        if(G.alt && G.alt.on) G.alt.on(name, cb);
+      }catch(e){console.error(e)}
+    },
+    /* RAGE:MP: browser.execute(`PARADISE.trigger('login:error','msg',2)`) */
+    trigger(name, ...args){ handlers[name] && handlers[name](...args) }
+  };
+})();
+
+</script>
+<script>
+(function(){
+  const ICONS = {
+    user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+    mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    eye:'<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeoff:'<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/></svg>',
+    gift:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8S10 3 7.5 4.5 8 8 12 8zm0 0s2-5 4.5-3.5S16 8 12 8z"/></svg>'
+  };
+  document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML = ICONS[el.dataset.icon] || '');
+  window.PARADISE_ICONS = ICONS;
+  const p = document.getElementById('particles');
+  if(p) for(let i=0;i<28;i++){
+    const s=document.createElement('i');
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(8+Math.random()*12)+'s';
+    s.style.animationDelay=(-Math.random()*15)+'s';
+    s.style.transform='scale('+(0.5+Math.random()*1.5)+')';
+    p.appendChild(s);
+  }
+})();
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const panel=$('panel'), err=$('err'); 
+function clearErr(){err.classList.remove('show');document.querySelectorAll('.box.bad').forEach(b=>b.classList.remove('bad'))}
+function showErr(m,ids=[]){
+  clearErr(); err.textContent=m; err.classList.add('show'); ids.forEach(i=>$(i).classList.add('bad'));
+  panel.classList.remove('shake'); void panel.offsetWidth; panel.classList.add('shake');
+}
+$('eye').onclick=()=>{const h=$('pass').type==='password';$('pass').type=h?'text':'password';$('pass2').type=$('pass').type;$('eye').innerHTML=PARADISE_ICONS[h?'eyeoff':'eye']};
+$('pass').addEventListener('input',()=>{
+  const v=$('pass').value; let s=0;
+  if(v.length>=6)s++; if(v.length>=10)s++; if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++; if(/\d/.test(v)&&/[^A-Za-z0-9]/.test(v))s++;
+  $('str').className='strength'+(v?' s'+Math.max(s,1):'');
+});
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',clearErr));
+
+function submit(){
+  const user=$('user').value.trim(), mail=$('mail').value.trim(), p1=$('pass').value, p2=$('pass2').value;
+  if(!/^[A-Za-z0-9_.]{3,24}$/.test(user)) return showErr('სახელი: 3-24 სიმბოლო (ლათინური ასოები, ციფრები, _)',['b-user']);
+  if(!/^[^\s@,]+@[^\s@,]+\.[^\s@,]{2,}$/.test(mail)) return showErr('შეიყვანე სწორი ელ. ფოსტა',['b-mail']);
+  if(p1.length<6) return showErr('პაროლი უნდა იყოს მინიმუმ 6 სიმბოლო',['b-pass']);
+  if(p1.includes(',')) return showErr('პაროლში მძიმე (,) აკრძალულია',['b-pass']);
+  if(p1!==p2) return showErr('პაროლები არ ემთხვევა',['b-pass','b-pass2']);
+  clearErr(); $('submit').disabled=true;
+  PARADISE.emit('pwd:reg', user+','+p1+','+mail);   // Pawn: sscanf(args,"P<,>s[50]s[128]s[50]", user, pass, gmail)
+  setTimeout(()=>$('submit').disabled=false,2000);
+}
+$('submit').onclick=submit;
+document.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+
+/* თამაში -> ვები:  register:init (nickname) | register:error (message) | register:success */
+PARADISE.on('register:error',msg=>showErr(msg||'შეცდომა, სცადე თავიდან'));
+PARADISE.on('register:success',()=>{panel.style.transition='.5s';panel.style.opacity=0;panel.style.transform='scale(.95)'});
+</script></body></html>
